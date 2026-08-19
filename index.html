@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="JAI VERSE builds modern websites, digital products, AI solutions and creative technology experiences for brands, businesses, startups and ambitious ideas." />
+  <title>JAI VERSE — Creative Technology</title>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="JAI VERSE — Creative Technology" />
+  <meta property="og:description" content="JAI VERSE builds modern websites, digital products, AI solutions and creative technology experiences for brands, businesses, startups and ambitious ideas." />
+  <meta property="og:type" content="website" />
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&family=Sora:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js" defer></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════ PRELOADER -->
+  <div id="preloader" role="status" aria-label="Loading">
+    <div class="preloader__bg"></div>
+    <div class="preloader__content">
+      <div class="preloader__counter">
+        <span id="preloader-num">0</span>
+        <span class="preloader__pct">%</span>
+      </div>
+      <div class="preloader__bar-track">
+        <div class="preloader__bar" id="preloader-bar"></div>
+      </div>
+      <p class="preloader__label">Initializing Experience</p>
+    </div>
+    <div class="preloader__logo">
+      <div class="brand-logo-wrapper">
+        <img src="Jai Verse Logo.svg" alt="JAI VERSE Logo" class="brand-logo-icon" />
+        <span class="brand-logo-text">JAI VERSE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ CUSTOM CURSOR -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+    <div class="cursor__text"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ NAV -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Primary Navigation">
+    <div class="nav__logo">
+      <a href="#hero" class="nav__logo-link brand-logo-wrapper" aria-label="JAI VERSE Home">
+        <img src="Jai Verse Logo.svg" alt="JAI VERSE Logo" class="brand-logo-icon" />
+        <span class="brand-logo-text">JAI VERSE</span>
+      </a>
+    </div>
+    <button class="nav__menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span class="nav__burger">
+        <span></span><span></span>
+      </span>
+    </button>
+    <ul class="nav__links" role="list">
+      <li><a href="#about" class="nav__link magnetic-sm" data-index="01">About</a></li>
+      <li><a href="#solutions" class="nav__link magnetic-sm" data-index="02">Solutions</a></li>
+      <li><a href="#projects" class="nav__link magnetic-sm" data-index="03">Work</a></li>
+      <li><a href="#why" class="nav__link magnetic-sm" data-index="04">Why JAI VERSE</a></li>
+      <li><a href="#achievements" class="nav__link magnetic-sm" data-index="05">Achievements</a></li>
+      <li><a href="#contact" class="nav__link magnetic-sm" data-index="06">Contact</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button class="theme-toggle magnetic-sm" id="theme-toggle" aria-label="Toggle light/dark mode">
+        <span class="theme-toggle__icon theme-toggle__sun" aria-hidden="true">☀</span>
+        <span class="theme-toggle__icon theme-toggle__moon" aria-hidden="true">◐</span>
+      </button>
+      <a href="#contact" class="nav__cta magnetic-sm">Start a Project</a>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu__bg"></div>
+    <ul class="mobile-menu__links" role="list">
+      <li><a href="#about" class="mobile-menu__link" data-index="01">About</a></li>
+      <li><a href="#solutions" class="mobile-menu__link" data-index="02">Solutions</a></li>
+      <li><a href="#projects" class="mobile-menu__link" data-index="03">Work</a></li>
+      <li><a href="#why" class="mobile-menu__link" data-index="04">Why JAI VERSE</a></li>
+      <li><a href="#achievements" class="mobile-menu__link" data-index="05">Achievements</a></li>
+      <li><a href="#contact" class="mobile-menu__link" data-index="06">Contact</a></li>
+    </ul>
+    <div class="mobile-menu__footer">
+      <p>© 2026 JAI VERSE</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ MAIN CONTENT -->
+  <main id="main-content">
+
+    <!-- ──────────────── HERO -->
+    <section id="hero" class="hero section" aria-label="Hero">
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero__grain" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <div class="hero__eyebrow">
+          <span class="hero__badge">Creative Technology</span>
+          <span class="hero__badge-dot" aria-hidden="true"></span>
+        </div>
+
+        <h1 class="hero__headline" aria-label="JAI VERSE - Creative Technology">
+          <span class="hero__line" aria-hidden="true">
+            <span class="hero__word">We Build</span>
+          </span>
+          <span class="hero__line" aria-hidden="true">
+            <span class="hero__word italic">Digital</span>
+          </span>
+          <span class="hero__line hero__line--alt" aria-hidden="true">
+            <span class="hero__word">Experiences</span>
+          </span>
+          <span class="hero__line" aria-hidden="true">
+            <span class="hero__word">That Move</span>
+          </span>
+          <span class="hero__line" aria-hidden="true">
+            <span class="hero__word italic">Brands Forward.</span>
+          </span>
+        </h1>
+
+        <p class="hero__sub">
+          JAI VERSE creates modern websites, digital products, AI-powered solutions and creative experiences for businesses, startups, creators and ambitious ideas.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#projects" class="btn btn--primary magnetic">
+            <span>Explore Our Work</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#contact" class="btn btn--ghost magnetic">Start a Project</a>
+        </div>
+
+        <div class="hero__meta">
+          <span class="hero__meta-line">Websites · Digital Products · AI · Creative Technology</span>
+        </div>
+      </div>
+
+      <div class="hero__scroll-hint" aria-label="Scroll down">
+        <div class="hero__scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- ──────────────── MARQUEE TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Website Development</span><span class="ticker__sep">✦</span>
+        <span>Web Applications</span><span class="ticker__sep">✦</span>
+        <span>AI Solutions</span><span class="ticker__sep">✦</span>
+        <span>UI/UX Design</span><span class="ticker__sep">✦</span>
+        <span>Digital Marketing</span><span class="ticker__sep">✦</span>
+        <span>Brand Identity</span><span class="ticker__sep">✦</span>
+        <span>Creative Technology</span><span class="ticker__sep">✦</span>
+        <span>Website Development</span><span class="ticker__sep">✦</span>
+        <span>Web Applications</span><span class="ticker__sep">✦</span>
+        <span>AI Solutions</span><span class="ticker__sep">✦</span>
+        <span>UI/UX Design</span><span class="ticker__sep">✦</span>
+        <span>Digital Marketing</span><span class="ticker__sep">✦</span>
+        <span>Brand Identity</span><span class="ticker__sep">✦</span>
+        <span>Creative Technology</span><span class="ticker__sep">✦</span>
+      </div>
+    </div>
+
+    <!-- ──────────────── ABOUT -->
+    <section id="about" class="about section" aria-label="About JAI VERSE">
+      <div class="container">
+        <div class="section-label" aria-hidden="true">
+          <span>01</span><span>About</span>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__visual">
+            <div class="about__avatar-wrap">
+              <div class="about__avatar" aria-label="JAI VERSE brand mark">
+                <div class="about__avatar-inner" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 12px;">
+                  <img src="Jai Verse Logo.svg" alt="JAI VERSE Logo" style="width: 100%; height: 100%; object-fit: contain;" />
+                </div>
+              </div>
+              <div class="about__avatar-glow" aria-hidden="true"></div>
+            </div>
+            <div class="about__tags" aria-label="Focus areas">
+              <span class="about__tag">Digital Products</span>
+              <span class="about__tag">AI Solutions</span>
+              <span class="about__tag">Creative Technology</span>
+            </div>
+          </div>
+
+          <div class="about__body">
+            <h2 class="about__heading reveal-text">
+              Where technology<br/>meets <em>creative thinking.</em>
+            </h2>
+            <p class="about__para reveal-fade">
+              JAI VERSE is a creative technology brand focused on building meaningful digital experiences that combine design, technology and strategy.
+            </p>
+            <p class="about__para reveal-fade">
+              From websites and web applications to AI solutions, interfaces, branding and interactive experiences, JAI VERSE turns ideas into polished digital products built for real-world use.
+            </p>
+            <div class="about__values reveal-fade">
+              <div class="about__value">
+                <span class="about__value-icon" aria-hidden="true">◈</span>
+                <span>Purpose-driven design</span>
+              </div>
+              <div class="about__value">
+                <span class="about__value-icon" aria-hidden="true">◈</span>
+                <span>Technology with intention</span>
+              </div>
+              <div class="about__value">
+                <span class="about__value-icon" aria-hidden="true">◈</span>
+                <span>Performance and usability</span>
+              </div>
+              <div class="about__value">
+                <span class="about__value-icon" aria-hidden="true">◈</span>
+                <span>Attention to detail</span>
+              </div>
+              <div class="about__value">
+                <span class="about__value-icon" aria-hidden="true">◈</span>
+                <span>Creative problem solving</span>
+              </div>
+              <div class="about__value">
+                <span class="about__value-icon" aria-hidden="true">◈</span>
+                <span>Scalable digital thinking</span>
+              </div>
+            </div>
+            <a href="#why" class="btn btn--primary magnetic reveal-fade">Why JAI VERSE <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────── SOLUTIONS -->
+    <section id="solutions" class="solutions section" aria-label="Solutions">
+      <div class="container">
+        <div class="section-label" aria-hidden="true">
+          <span>02</span><span>Solutions</span>
+        </div>
+
+        <div class="solutions__header">
+          <h2 class="solutions__heading reveal-text">Solutions</h2>
+          <p class="solutions__sub reveal-fade">Digital solutions designed to turn ideas into experiences people remember.</p>
+        </div>
+
+        <div class="solutions__grid">
+
+          <!-- Website Development — Deep Blue -->
+          <article class="solution-card" data-solution="web" tabindex="0" aria-label="Solution: Website Development">
+            <div class="solution-card__decor solution-card__decor--web" aria-hidden="true"></div>
+            <div class="solution-card__front">
+              <h3 class="solution-card__title">Website<br/>Development</h3>
+              <span class="solution-card__arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div class="solution-card__back">
+              <div class="solution-card__bg-word" aria-hidden="true">Development</div>
+              <div class="solution-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M6.5 6.5h.01"/><path d="M9.5 6.5h.01"/></svg>
+              </div>
+              <h3 class="solution-card__back-title">Website Development</h3>
+              <p class="solution-card__desc">Modern, responsive websites designed around your brand, audience and goals.</p>
+              <ul class="solution-card__list" role="list">
+                <li>Business Websites</li>
+                <li>Landing Pages</li>
+                <li>Portfolio & Brand Sites</li>
+                <li>E-commerce Websites</li>
+                <li>Responsive Development</li>
+                <li>Performance Optimization</li>
+              </ul>
+              <a href="#contact" class="solution-card__cta">Explore <span class="solution-card__cta-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- Web Applications — Blue + geometric lines -->
+          <article class="solution-card" data-solution="apps" tabindex="0" aria-label="Solution: Web Applications">
+            <div class="solution-card__decor solution-card__decor--apps" aria-hidden="true"></div>
+            <div class="solution-card__front">
+              <h3 class="solution-card__title">Web<br/>Applications</h3>
+              <span class="solution-card__arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div class="solution-card__back">
+              <div class="solution-card__bg-word" aria-hidden="true">Applications</div>
+              <div class="solution-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 6-10 6L2 8l10-6z"/><path d="m2 14 10 6 10-6"/></svg>
+              </div>
+              <h3 class="solution-card__back-title">Web Applications</h3>
+              <p class="solution-card__desc">Functional digital products built to solve real problems and create better user experiences.</p>
+              <ul class="solution-card__list" role="list">
+                <li>Web Applications</li>
+                <li>Dashboards</li>
+                <li>Portals</li>
+                <li>Management Systems</li>
+                <li>Interactive Tools</li>
+                <li>Custom Web Experiences</li>
+              </ul>
+              <a href="#contact" class="solution-card__cta">Discover <span class="solution-card__cta-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- AI Solutions — Blue particles -->
+          <article class="solution-card" data-solution="ai" tabindex="0" aria-label="Solution: AI Solutions">
+            <div class="solution-card__decor solution-card__decor--ai" aria-hidden="true"></div>
+            <div class="solution-card__front">
+              <h3 class="solution-card__title">AI<br/>Solutions</h3>
+              <span class="solution-card__arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div class="solution-card__back">
+              <div class="solution-card__bg-word" aria-hidden="true">Automation</div>
+              <div class="solution-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+              </div>
+              <h3 class="solution-card__back-title">AI Solutions</h3>
+              <p class="solution-card__desc">Practical AI-powered experiences that automate workflows, improve interaction and unlock new possibilities.</p>
+              <ul class="solution-card__list" role="list">
+                <li>AI Assistants</li>
+                <li>AI-powered Interfaces</li>
+                <li>Workflow Automation</li>
+                <li>AI Integrations</li>
+                <li>Prompt Engineering</li>
+                <li>Intelligent Digital Experiences</li>
+              </ul>
+              <a href="#contact" class="solution-card__cta">Explore <span class="solution-card__cta-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- UI/UX Design — Soft blue mesh -->
+          <article class="solution-card" data-solution="design" tabindex="0" aria-label="Solution: UI/UX Design">
+            <div class="solution-card__decor solution-card__decor--design" aria-hidden="true"></div>
+            <div class="solution-card__front">
+              <h3 class="solution-card__title">UI/UX<br/>Design</h3>
+              <span class="solution-card__arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div class="solution-card__back">
+              <div class="solution-card__bg-word" aria-hidden="true">Design</div>
+              <div class="solution-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+              </div>
+              <h3 class="solution-card__back-title">UI/UX Design</h3>
+              <p class="solution-card__desc">Clear, intuitive interfaces designed to make digital products easier and more enjoyable to use.</p>
+              <ul class="solution-card__list" role="list">
+                <li>UX Strategy</li>
+                <li>Interface Design</li>
+                <li>Design Systems</li>
+                <li>Prototyping</li>
+                <li>Responsive UI</li>
+                <li>Interaction Design</li>
+              </ul>
+              <a href="#contact" class="solution-card__cta">View Details <span class="solution-card__cta-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- Digital Marketing — Subtle graph-inspired lighting -->
+          <article class="solution-card" data-solution="marketing" tabindex="0" aria-label="Solution: Digital Marketing">
+            <div class="solution-card__decor solution-card__decor--marketing" aria-hidden="true">
+              <span class="graph-bar" style="--h: 32%"></span>
+              <span class="graph-bar" style="--h: 58%"></span>
+              <span class="graph-bar" style="--h: 42%"></span>
+              <span class="graph-bar" style="--h: 72%"></span>
+              <span class="graph-bar" style="--h: 64%"></span>
+            </div>
+            <div class="solution-card__front">
+              <h3 class="solution-card__title">Digital<br/>Marketing</h3>
+              <span class="solution-card__arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div class="solution-card__back">
+              <div class="solution-card__bg-word" aria-hidden="true">Marketing</div>
+              <div class="solution-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17v-6"/><path d="M13 17V7"/><path d="M18 17v-9"/></svg>
+              </div>
+              <h3 class="solution-card__back-title">Digital Marketing</h3>
+              <p class="solution-card__desc">Digital strategies that help brands reach the right audience and build a stronger digital presence.</p>
+              <ul class="solution-card__list" role="list">
+                <li>SEO</li>
+                <li>Content Strategy</li>
+                <li>Social Media Strategy</li>
+                <li>Campaign Design</li>
+                <li>Digital Presence</li>
+                <li>Performance-focused Marketing</li>
+              </ul>
+              <a href="#contact" class="solution-card__cta">Discover <span class="solution-card__cta-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- Brand Identity — Abstract blue curves -->
+          <article class="solution-card" data-solution="brand" tabindex="0" aria-label="Solution: Brand Identity">
+            <div class="solution-card__decor solution-card__decor--brand" aria-hidden="true">
+              <svg viewBox="0 0 400 300" fill="none" preserveAspectRatio="none">
+                <path d="M-20 240 C 80 180, 120 260, 200 200 S 340 120, 420 160" stroke="rgba(96,165,250,0.12)" stroke-width="1.5"/>
+                <path d="M-20 262 C 100 210, 140 282, 220 232 S 360 160, 420 202" stroke="rgba(99,102,241,0.09)" stroke-width="1"/>
+                <path d="M-20 282 C 90 242, 160 302, 240 262 S 360 200, 420 232" stroke="rgba(37,99,235,0.07)" stroke-width="1"/>
+              </svg>
+            </div>
+            <div class="solution-card__front">
+              <h3 class="solution-card__title">Brand<br/>Identity</h3>
+              <span class="solution-card__arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div class="solution-card__back">
+              <div class="solution-card__bg-word" aria-hidden="true">Identity</div>
+              <div class="solution-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/><path d="m12 21 4-12-4-6-4 6 4 12z"/></svg>
+              </div>
+              <h3 class="solution-card__back-title">Brand Identity</h3>
+              <p class="solution-card__desc">Distinctive visual systems that give brands a clear, consistent and memorable identity.</p>
+              <ul class="solution-card__list" role="list">
+                <li>Brand Identity</li>
+                <li>Visual Direction</li>
+                <li>Logo Systems</li>
+                <li>Social Media Assets</li>
+                <li>Creative Design</li>
+                <li>Brand Guidelines</li>
+              </ul>
+              <a href="#contact" class="solution-card__cta">Learn More <span class="solution-card__cta-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────── PROJECTS -->
+    <section id="projects" class="projects section" aria-label="Selected Work">
+      <div class="container">
+        <div class="section-label" aria-hidden="true">
+          <span>03</span><span>Work</span>
+        </div>
+        <div class="projects__header">
+          <h2 class="projects__heading reveal-text">Selected<br/><em>Work</em></h2>
+          <p class="projects__sub reveal-fade">A selection of digital products, interactive experiences and technology-driven projects created through JAI VERSE.</p>
+        </div>
+
+        <div class="projects__grid">
+
+          <article class="project-card project-card--large magnetic-card" data-cursor="View" tabindex="0" aria-label="Project: PRABANDH">
+            <div class="project-card__media">
+              <div class="project-card__canvas-wrap">
+                <canvas class="project-card__canvas" data-project="0" width="800" height="500" aria-hidden="true"></canvas>
+              </div>
+              <div class="project-card__overlay"></div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__num">01</span>
+                <span class="project-card__tag">Web Application · Dashboard</span>
+              </div>
+              <h3 class="project-card__title">PRABANDH</h3>
+              <p class="project-card__desc">An issue management platform designed to streamline reporting, tracking and resolution through structured workflows.</p>
+              <div class="project-card__footer">
+                <a href="https://prabandh-jai-verse.vercel.app" target="_blank" rel="noopener noreferrer" class="project-card__link" aria-label="View PRABANDH project">
+                  <span>View Project</span>
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </a>
+                <div class="project-card__tech">
+                  <span>Web App</span><span>Dashboard</span><span>Workflow</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card magnetic-card" data-cursor="View" tabindex="0" aria-label="Project: SKILLX">
+            <div class="project-card__media">
+              <canvas class="project-card__canvas" data-project="1" width="600" height="400" aria-hidden="true"></canvas>
+              <div class="project-card__overlay"></div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__num">02</span>
+                <span class="project-card__tag">Platform · Concept</span>
+              </div>
+              <h3 class="project-card__title">SKILLX</h3>
+              <p class="project-card__desc">An anonymous skill exchange platform designed to help college students discover, share and exchange skills.</p>
+              <div class="project-card__footer">
+                <a href="https://skillx-jai-verse.vercel.app" target="_blank" rel="noopener noreferrer" class="project-card__link" aria-label="View SKILLX project">
+                  <span>View Project</span>
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </a>
+                <div class="project-card__tech">
+                  <span>Platform</span><span>Web App</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card magnetic-card" data-cursor="View" tabindex="0" aria-label="Project: SENTRIX">
+            <div class="project-card__media">
+              <canvas class="project-card__canvas" data-project="2" width="600" height="400" aria-hidden="true"></canvas>
+              <div class="project-card__overlay"></div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__num">03</span>
+                <span class="project-card__tag">Dashboard · Emergency</span>
+              </div>
+              <h3 class="project-card__title">SENTRIX</h3>
+              <p class="project-card__desc">An emergency dashboard experience designed to organize critical information and improve situational awareness.</p>
+              <div class="project-card__footer">
+                <a href="https://sentrix-emergency-dashboard-system.vercel.app" target="_blank" rel="noopener noreferrer" class="project-card__link" aria-label="View SENTRIX project">
+                  <span>View Project</span>
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </a>
+                <div class="project-card__tech">
+                  <span>Dashboard</span><span>Web App</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--wide magnetic-card" data-cursor="View" tabindex="0" aria-label="Project: NEURIX">
+            <div class="project-card__media">
+              <canvas class="project-card__canvas" data-project="3" width="1000" height="400" aria-hidden="true"></canvas>
+              <div class="project-card__overlay"></div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__num">04</span>
+                <span class="project-card__tag">3D · WebGL · Interactive</span>
+              </div>
+              <h3 class="project-card__title">NEURIX</h3>
+              <p class="project-card__desc">An interactive 3D neuron laboratory exploring neural concepts through immersive WebGL experiences.</p>
+              <div class="project-card__footer">
+                <a href="https://neurix-jai-verse.vercel.app" target="_blank" rel="noopener noreferrer" class="project-card__link" aria-label="View NEURIX project">
+                  <span>View Project</span>
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </a>
+                <div class="project-card__tech">
+                  <span>Three.js</span><span>WebGL</span><span>3D</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card magnetic-card" data-cursor="View" tabindex="0" aria-label="Project: RITVA">
+            <div class="project-card__media">
+              <canvas class="project-card__canvas" data-project="4" width="600" height="400" aria-hidden="true"></canvas>
+              <div class="project-card__overlay"></div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__num">05</span>
+                <span class="project-card__tag">Audio · Visual · 3D</span>
+              </div>
+              <h3 class="project-card__title">RITVA</h3>
+              <p class="project-card__desc">A browser-based audio visualizer combining music, particles, motion and immersive 3D visuals.</p>
+              <div class="project-card__footer">
+                <a href="https://ritva-jai-verse.vercel.app" target="_blank" rel="noopener noreferrer" class="project-card__link" aria-label="View RITVA project">
+                  <span>View Project</span>
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </a>
+                <div class="project-card__tech">
+                  <span>Audio</span><span>Particles</span><span>3D</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--wide magnetic-card" data-cursor="View" tabindex="0" aria-label="Project: NIRNAYA">
+            <div class="project-card__media">
+              <canvas class="project-card__canvas" data-project="5" width="1000" height="400" aria-hidden="true"></canvas>
+              <div class="project-card__overlay"></div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__num">06</span>
+                <span class="project-card__tag">Interactive · Experience</span>
+              </div>
+              <h3 class="project-card__title">NIRNAYA</h3>
+              <p class="project-card__desc">An interactive decision-making experience designed to make choices simple, visual and engaging.</p>
+              <div class="project-card__footer">
+                <a href="https://nirnaya-jai-verse.vercel.app" target="_blank" rel="noopener noreferrer" class="project-card__link" aria-label="View NIRNAYA project">
+                  <span>View Project</span>
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </a>
+                <div class="project-card__tech">
+                  <span>Interactive</span><span>Web App</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────── TRUSTED BY -->
+    <section class="trusted section" aria-label="Trusted by">
+      <div class="container">
+        <div class="trusted__inner">
+          <p class="trusted__label reveal-fade">Trusted By</p>
+          <div class="trusted__clients reveal-fade">
+            <div class="trusted__client">
+              <span class="trusted__client-name">Madhurams</span>
+              <span class="trusted__client-sub">Sweets & Bakery</span>
+            </div>
+            <div class="trusted__client">
+              <span class="trusted__client-name">JSM</span>
+              <span class="trusted__client-sub">Bags</span>
+            </div>
+          </div>
+          <p class="trusted__copy reveal-fade">Businesses that trusted JAI VERSE to bring their ideas into the digital world.</p>
+          <p class="trusted__count reveal-fade">2 client collaborations. Built on trust.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────── WHY JAI VERSE -->
+    <section id="why" class="why section" aria-label="Why JAI VERSE">
+      <div class="container">
+        <div class="section-label" aria-hidden="true">
+          <span>04</span><span>Why JAI VERSE</span>
+        </div>
+
+        <div class="why__header">
+          <h2 class="why__heading reveal-text">Why Build with<br/><em>JAI VERSE?</em></h2>
+          <p class="why__sub reveal-fade">We combine creative thinking, modern technology and careful execution to turn ideas into digital experiences that are useful, memorable and built to evolve.</p>
+        </div>
+
+        <div class="why__grid">
+          <div class="why__item reveal-fade" style="--delay: 0s">
+            <span class="why__num">01</span>
+            <span class="why__symbol" aria-hidden="true">✦</span>
+            <h3 class="why__title">Ideas Into Experiences</h3>
+            <p class="why__desc">Great digital products start with a clear idea. We turn concepts into experiences that people can understand, use and remember.</p>
+          </div>
+          <div class="why__item reveal-fade" style="--delay: 0.1s">
+            <span class="why__num">02</span>
+            <span class="why__symbol" aria-hidden="true">✦</span>
+            <h3 class="why__title">Design + Technology</h3>
+            <p class="why__desc">Design and technology work together at JAI VERSE. Every interface is shaped by both visual thinking and technical execution.</p>
+          </div>
+          <div class="why__item reveal-fade" style="--delay: 0.2s">
+            <span class="why__num">03</span>
+            <span class="why__symbol" aria-hidden="true">✦</span>
+            <h3 class="why__title">Built Around the Problem</h3>
+            <p class="why__desc">We focus on the problem before the product, creating solutions around real users, real needs and real outcomes.</p>
+          </div>
+          <div class="why__item reveal-fade" style="--delay: 0.3s">
+            <span class="why__num">04</span>
+            <span class="why__symbol" aria-hidden="true">✦</span>
+            <h3 class="why__title">Detail Matters</h3>
+            <p class="why__desc">Typography, spacing, interaction, responsiveness and performance are not afterthoughts. Every layer contributes to the experience.</p>
+          </div>
+          <div class="why__item reveal-fade" style="--delay: 0.4s">
+            <span class="why__num">05</span>
+            <span class="why__symbol" aria-hidden="true">✦</span>
+            <h3 class="why__title">Modern by Default</h3>
+            <p class="why__desc">We use modern web technologies and contemporary design principles to create experiences that feel relevant today and ready for tomorrow.</p>
+          </div>
+          <div class="why__item reveal-fade" style="--delay: 0.5s">
+            <span class="why__num">06</span>
+            <span class="why__symbol" aria-hidden="true">✦</span>
+            <h3 class="why__title">Built to Evolve</h3>
+            <p class="why__desc">Digital experiences should not stop at launch. We build with flexibility in mind so ideas can grow, improve and adapt.</p>
+          </div>
+        </div>
+
+        <!-- Trust element -->
+        <div class="why__trust reveal-fade">
+          <p class="why__trust-heading">Built on Trust</p>
+          <p class="why__trust-copy">JAI VERSE has already earned the trust of businesses looking to strengthen their digital presence.</p>
+          <div class="why__trust-clients">
+            <div class="why__trust-client">
+              <span class="why__trust-name">Madhurams</span>
+              <span class="why__trust-sub">Sweets & Bakery</span>
+            </div>
+            <div class="why__trust-client">
+              <span class="why__trust-name">JSM</span>
+              <span class="why__trust-sub">Bags</span>
+            </div>
+          </div>
+          <p class="why__trust-statement">Every project is an opportunity to build something valuable — and earn the trust to build what comes next.</p>
+        </div>
+
+        <!-- Technologies -->
+        <div class="tech-cloud reveal-fade" aria-label="Technologies we use">
+          <span class="tech-pill" style="--r:0">HTML</span>
+          <span class="tech-pill" style="--r:1">CSS</span>
+          <span class="tech-pill" style="--r:2">JavaScript</span>
+          <span class="tech-pill" style="--r:3">React</span>
+          <span class="tech-pill" style="--r:4">Python</span>
+          <span class="tech-pill" style="--r:5">FastAPI</span>
+          <span class="tech-pill" style="--r:6">Three.js</span>
+          <span class="tech-pill" style="--r:7">WebGL</span>
+          <span class="tech-pill" style="--r:8">Tailwind CSS</span>
+          <span class="tech-pill" style="--r:9">Git</span>
+          <span class="tech-pill" style="--r:10">Vercel</span>
+          <span class="tech-pill" style="--r:11">Node.js</span>
+          <span class="tech-pill" style="--r:12">Svelte</span>
+          <span class="tech-pill" style="--r:13">Next.js</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────── ACHIEVEMENTS -->
+    <section id="achievements" class="achievements section" aria-label="Achievements">
+      <div class="container">
+        <div class="section-label" aria-hidden="true">
+          <span>05</span><span>Achievements</span>
+        </div>
+
+        <div class="achievements__inner">
+          <h2 class="achievements__heading reveal-text">Building.<br/><em>Learning.</em><br/>Creating.</h2>
+          <p class="achievements__copy reveal-fade">Real milestones, collaborations and digital experiences shaping the JAI VERSE journey.</p>
+
+          <ul class="achievements__list" role="list">
+            <li class="achievements__item reveal-fade" style="--delay: 0s">
+              <span class="achievements__marker" aria-hidden="true">✦</span>
+              <div>
+                <h3 class="achievements__item-title">JAI VERSE Launched</h3>
+                <p class="achievements__item-desc">Creative technology brand established to build modern digital experiences.</p>
+              </div>
+            </li>
+            <li class="achievements__item reveal-fade" style="--delay: 0.1s">
+              <span class="achievements__marker" aria-hidden="true">✦</span>
+              <div>
+                <h3 class="achievements__item-title">Real Client Collaborations</h3>
+                <p class="achievements__item-desc">Partnerships with Madhurams Sweets & Bakery and JSM Bags to bring their ideas online.</p>
+              </div>
+            </li>
+            <li class="achievements__item reveal-fade" style="--delay: 0.2s">
+              <span class="achievements__marker" aria-hidden="true">✦</span>
+              <div>
+                <h3 class="achievements__item-title">Products Designed, Built & Deployed</h3>
+                <p class="achievements__item-desc">PRABANDH, SKILLX, SENTRIX, NEURIX, RITVA and NIRNAYA — conceptualized, engineered and shipped.</p>
+              </div>
+            </li>
+            <li class="achievements__item reveal-fade" style="--delay: 0.3s">
+              <span class="achievements__marker" aria-hidden="true">✦</span>
+              <div>
+                <h3 class="achievements__item-title">Technical Projects & Experiments</h3>
+                <p class="achievements__item-desc">Continuous exploration across web, 3D/WebGL, AI and interactive experiences.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────── CONTACT -->
+    <section id="contact" class="contact section" aria-label="Contact">
+      <div class="container">
+        <div class="section-label" aria-hidden="true">
+          <span>06</span><span>Contact</span>
+        </div>
+
+        <div class="contact__grid">
+          <div class="contact__left">
+            <h2 class="contact__heading reveal-text">Let's build<br/>something<br/><em>meaningful.</em></h2>
+            <p class="contact__sub reveal-fade">Have an idea, product or digital challenge? Tell us what you're building.</p>
+
+            <div class="contact__info reveal-fade">
+              <a href="mailto:thejaiverse@gmail.com" class="contact__info-item magnetic-sm">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 8 10 5 10-5"/></svg>
+                <span>thejaiverse@gmail.com</span>
+              </a>
+            </div>
+
+            <div class="contact__social reveal-fade">
+              <a href="https://www.instagram.com/_jai_verse" target="_blank" rel="noopener noreferrer" class="contact__social-link magnetic-sm" aria-label="Instagram">IG</a>
+              <a href="https://www.youtube.com/@the-jai-verse" target="_blank" rel="noopener noreferrer" class="contact__social-link magnetic-sm" aria-label="YouTube">YT</a>
+              <a href="https://www.linkedin.com/in/jai-manikanta-gudivada" target="_blank" rel="noopener noreferrer" class="contact__social-link magnetic-sm" aria-label="LinkedIn">LI</a>
+            </div>
+          </div>
+
+          <div class="contact__right reveal-fade">
+            <form class="contact-form" id="contact-form" novalidate aria-label="Contact form">
+              <div class="form-group">
+                <label class="form-label" for="name">Your Name</label>
+                <input class="form-input" type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" aria-required="true" />
+                <span class="form-error" role="alert" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="you@company.com" required autocomplete="email" aria-required="true" />
+                <span class="form-error" role="alert" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="project">Project Type</label>
+                <select class="form-input form-select" id="project" name="project" aria-label="Select project type">
+                  <option value="" disabled selected>Select a service</option>
+                  <option value="web">Website Development</option>
+                  <option value="app">Web Application</option>
+                  <option value="ai">AI Solution</option>
+                  <option value="design">UI/UX Design</option>
+                  <option value="marketing">Digital Marketing</option>
+                  <option value="brand">Brand Identity</option>
+                  <option value="creative">Creative Technology</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group form-group--full">
+                <label class="form-label" for="message">Tell us about your project</label>
+                <textarea class="form-input form-textarea" id="message" name="message" placeholder="Describe your project, goals, and timeline..." required rows="5" aria-required="true"></textarea>
+                <span class="form-error" role="alert" aria-live="polite"></span>
+              </div>
+              <button type="submit" class="btn btn--primary btn--full magnetic" id="form-submit">
+                <span class="btn__text">Start a Project</span>
+                <span class="btn__loader" aria-hidden="true"></span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="form-success" id="form-success" role="alert" aria-live="polite">
+                <span>✓</span> Opening your email client...
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════ FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#hero" class="footer__logo brand-logo-wrapper" aria-label="JAI VERSE Home">
+            <img src="Jai Verse Logo.svg" alt="JAI VERSE Logo" class="brand-logo-icon" />
+            <span class="brand-logo-text">JAI VERSE</span>
+          </a>
+          <p class="footer__tagline">Creative Technology</p>
+          <p class="footer__statement">Building digital experiences where technology meets creativity.</p>
+        </div>
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <a href="#about" class="footer__link">About</a>
+          <a href="#solutions" class="footer__link">Solutions</a>
+          <a href="#projects" class="footer__link">Work</a>
+          <a href="#why" class="footer__link">Why JAI VERSE</a>
+          <a href="#achievements" class="footer__link">Achievements</a>
+          <a href="#contact" class="footer__link">Contact</a>
+        </nav>
+        <div class="footer__right">
+          <p class="footer__copy">© 2026 JAI VERSE. All rights reserved.</p>
+          <button class="footer__top magnetic-sm" id="back-to-top" aria-label="Back to top">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16V4M4 10l6-6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page Transition Overlay -->
+  <div class="page-transition" id="page-transition" aria-hidden="true"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
